@@ -1,0 +1,28 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-roles_permissions_table
+      author: joao.ayezzer
+      changes:
+        - createTable:
+            tableName: roles_permissions
+            columns:
+              - column:
+                  name: role_name
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_rp_role
+                    referencedTableName: roles
+                    referencedColumnNames: name
+              - column:
+                  name: permission_slug
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_rp_permission
+                    referencedTableName: permissions
+                    referencedColumnNames: slug
+        - addPrimaryKey:
+            tableName: roles_permissions
+            columnNames: role_name, permission_slug
+            constraintName: pk_roles_permissions

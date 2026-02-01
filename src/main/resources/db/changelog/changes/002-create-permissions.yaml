@@ -1,0 +1,25 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-permissions-table
+      author: joao.ayezzer
+      changes:
+        - createTable:
+            tableName: permissions
+            columns:
+              - column:
+                  name: slug
+                  type: varchar(100)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: description
+                  type: varchar(255)
+              - column:
+                  name: module_slug
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_permission_module
+                    referencedTableName: modules
+                    referencedColumnNames: slug
