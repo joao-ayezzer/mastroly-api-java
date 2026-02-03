@@ -1,0 +1,22 @@
+databaseChangeLog:
+  - changeSet: 
+      id: insert-module-role
+      author: joao.ayezzer
+      changes:
+        - insert:
+            tableName: modules
+            columns:
+              - column:
+                  {
+                    name: slug,
+                    value: role
+                  }
+              - column:
+                  {
+                    name: description,
+                    value: Role para manutenção das roles
+                  }
+      rollback:
+        - delete:
+            tableName: modules
+            where: "slug = 'role'"

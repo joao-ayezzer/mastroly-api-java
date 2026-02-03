@@ -5,7 +5,7 @@ import br.com.maestroly.api.modules.accesscontrol.infrastructure.persistence.ent
 import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")
-public interface PermissionMapper {
+public interface PermissionPersistenceMapper {
 
     PermissionEntity toEntity(Permission domain);
     Permission toDomain(PermissionEntity entity);

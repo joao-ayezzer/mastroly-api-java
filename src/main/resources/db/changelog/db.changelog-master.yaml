@@ -7,3 +7,9 @@ databaseChangeLog:
       file: db/changelog/changes/003-create-roles.yaml
   - include:
       file: db/changelog/changes/004-create-roles_permissions.yaml
+  - include:
+      file: db/changelog/changes/005-insert-module-role.yaml
+  - include:
+      file: db/changelog/changes/006-insert-permissions-role.yaml
+  - include:
+      file: db/changelog/changes/007-roles-add-scope-column.yaml

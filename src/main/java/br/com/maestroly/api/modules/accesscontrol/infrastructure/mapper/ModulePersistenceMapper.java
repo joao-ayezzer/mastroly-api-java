@@ -6,15 +6,20 @@ import br.com.maestroly.api.modules.accesscontrol.domain.model.Module;
 
 import org.mapstruct.AfterMapping;
 import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 
 import java.util.Set;
 
-@Mapper(componentModel = "spring", uses = PermissionMapper.class)
+@Mapper(componentModel = "spring", uses = PermissionPersistenceMapper.class)
 public interface ModulePersistenceMapper {
 
     ModuleEntity toEntity(Module domain);
+
     Module toDomain(ModuleEntity entity);
+
+    @Mapping(target = "permissions", ignore = true)
+    Module toDomainWithoutPermissions(ModuleEntity entity);
 
 
     @AfterMapping

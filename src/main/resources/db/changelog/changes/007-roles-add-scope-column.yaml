@@ -1,0 +1,23 @@
+databaseChangeLog:
+  - changeSet:
+      id: roles-add-scope-column
+      author: joao.ayezzer
+      changes:
+        - sql:
+            sql: "CREATE TYPE role_scope AS ENUM ('ADMIN_PANEL', 'APP');"
+        - addColumn:
+            tableName: roles
+            columns:
+              - column:
+                  name: scope
+                  type: role_scope
+                  defaultValue: APP
+                  constraints:
+                    nullable: false
+
+      rollback:
+        - dropColumn:
+            tableName: roles
+            columnName: scope
+        - sql:
+            sql: "DROP TYPE role_scope;"

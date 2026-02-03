@@ -1,7 +1,10 @@
 package br.com.maestroly.api.modules.accesscontrol.infrastructure.persistence.entity;
 
+import br.com.maestroly.api.modules.accesscontrol.domain.valueobject.RoleScope;
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.util.Set;
 
@@ -18,6 +21,11 @@ public class RoleEntity {
     @Id
     @EqualsAndHashCode.Include
     private String name;
+
+    @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
+    @Column(nullable = false, columnDefinition = "role_scope")
+    private RoleScope scope;
 
     @Column
     private String description;

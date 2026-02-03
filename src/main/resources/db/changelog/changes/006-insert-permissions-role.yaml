@@ -1,0 +1,33 @@
+databaseChangeLog:
+  - changeSet:
+      id: insert-permissions-role
+      author: joao.ayezzer
+      changes:
+        - insert:
+            tableName: permissions
+            columns:
+              - column: { name: slug, value: role.create }
+              - column: { name: description, value: Permissão para criar nova role }
+              - column: { name: module_slug, value: role }
+        - insert:
+            tableName: permissions
+            columns:
+              - column: { name: slug, value: role.update }
+              - column: { name: description, value: Permissão para Alterar uma role }
+              - column: { name: module_slug, value: role }
+        - insert:
+            tableName: permissions
+            columns:
+              - column: { name: slug, value: role.read }
+              - column: { name: description, value: Permissão para Vizualizar roles }
+              - column: { name: module_slug, value: role }
+        - insert:
+            tableName: permissions
+            columns:
+              - column: { name: slug, value: role.delete }
+              - column: { name: description, value: Permissão para deletar uma role }
+              - column: { name: module_slug, value: role }
+      rollback:
+        - delete:
+            tableName: permissions
+            where: "module_slug = 'role'"

@@ -35,7 +35,7 @@ public class ModuleJpaAdapter implements ModuleRepository {
     public List<Module> findAll() {
         return springDataRepository.findAll()
                 .stream()
-                .map(mapper::toDomain)
+                .map(mapper::toDomainWithoutPermissions)
                 .toList();
     }
 }

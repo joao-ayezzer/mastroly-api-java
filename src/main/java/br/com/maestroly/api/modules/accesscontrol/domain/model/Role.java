@@ -1,5 +1,6 @@
 package br.com.maestroly.api.modules.accesscontrol.domain.model;
 
+import br.com.maestroly.api.modules.accesscontrol.domain.valueobject.RoleScope;
 import lombok.*;
 
 import java.util.Set;
@@ -14,6 +15,7 @@ public class Role {
 
     private String name;
     private String description;
+    private RoleScope scope;
 
     private Set<Permission> permissions;
 }
